@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: golpokotha
+    runtime: node
+    plan: free
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npm start
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: PRO_CODES
+        sync: false
+      - key: TOKEN_SECRET
+        generateValue: true
